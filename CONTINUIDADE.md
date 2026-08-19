@@ -4,6 +4,10 @@
 
 ## Estado atual
 
+### Repositórios GitHub
+- **Repositório v2 (Versão Atual com UI/UX Modernizada):** `https://github.com/leooaguiarr/lexionclinica.v2`
+- **Repositório v1 (Legado):** `https://github.com/leooaguiarr/lx_clinicas`
+
 ### Backups de Segurança
 - **Branch de segurança:** `backup-antes-redesign` (snapshot exato do MVP antes de qualquer alteração de UI/UX)
 - **Tag Git:** `backup-v1.0-mvp`
