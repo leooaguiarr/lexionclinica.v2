@@ -1,9 +1,12 @@
 export type Status =
   | "Agendado"
   | "Confirmado"
+  | "Na recepção"
+  | "Em atendimento"
   | "Atendido"
   | "Cancelado"
   | "Faltou";
+
 export type CareType = "Particular" | "Convênio";
 
 export const professionals = [
@@ -13,30 +16,63 @@ export const professionals = [
   "Dra. Ana Beatriz",
 ];
 
+export const professionalDetails = [
+  {
+    name: "Dra. Marina Lopes",
+    specialty: "Ortodontia & Clínica Geral",
+    cro: "CRO-MG 45.892",
+    color: "#0f766e",
+    avatar: "ML",
+  },
+  {
+    name: "Dr. Rafael Costa",
+    specialty: "Implantodontia & Cirurgia",
+    cro: "CRO-MG 38.104",
+    color: "#2563eb",
+    avatar: "RC",
+  },
+  {
+    name: "Dra. Ana Beatriz",
+    specialty: "Odontopediatria & Estética",
+    cro: "CRO-MG 51.233",
+    color: "#7c3aed",
+    avatar: "AB",
+  },
+];
+
 export type Appointment = {
   id: number;
   date: string; // ISO yyyy-mm-dd
   start: string;
-  duration: number; // em slots de 30min
+  duration: number; // em slots de 30min (1=30m, 2=1h, 3=1h30, 4=2h)
   patient: string;
+  patientId?: string;
+  phone?: string;
   procedure: string;
   professional: string;
   type: CareType;
+  insuranceName?: string;
+  value: number;
   status: Status;
+  notes?: string;
 };
 
 export const appointments: Appointment[] = [
-  // Semana de 20 a 24 de julho de 2026
+  // Segunda-feira 20/07/2026
   {
     id: 1,
     date: "2026-07-20",
     start: "08:00",
     duration: 2,
     patient: "Beatriz Almeida",
-    procedure: "Avaliação",
+    patientId: "beatriz-almeida",
+    phone: "(35) 99912-8432",
+    procedure: "Avaliação Ortodôntica",
     professional: "Dra. Marina Lopes",
     type: "Particular",
-    status: "Confirmado",
+    value: 220,
+    status: "Atendido",
+    notes: "Paciente com interesse em alinhadores invisíveis.",
   },
   {
     id: 2,
@@ -44,88 +80,226 @@ export const appointments: Appointment[] = [
     start: "10:00",
     duration: 2,
     patient: "Lucas Ferreira",
-    procedure: "Limpeza",
+    patientId: "lucas-ferreira",
+    phone: "(35) 98841-2093",
+    procedure: "Limpeza & Profilaxia",
     professional: "Dr. Rafael Costa",
     type: "Convênio",
-    status: "Agendado",
+    insuranceName: "Unimed",
+    value: 120,
+    status: "Atendido",
   },
+  {
+    id: 10,
+    date: "2026-07-20",
+    start: "14:00",
+    duration: 3,
+    patient: "Gustavo Mendes",
+    patientId: "gustavo-mendes",
+    phone: "(35) 98770-3319",
+    procedure: "Instalação de Implante",
+    professional: "Dr. Rafael Costa",
+    type: "Particular",
+    value: 1850,
+    status: "Atendido",
+  },
+
+  // Terça-feira 21/07/2026 (MOCK TODAY - Dia Principal)
   {
     id: 3,
     date: "2026-07-21",
+    start: "08:30",
+    duration: 2,
+    patient: "Camila Nogueira",
+    patientId: "camila-nogueira",
+    phone: "(35) 99123-4567",
+    procedure: "Manutenção de Aparelho",
+    professional: "Dra. Marina Lopes",
+    type: "Particular",
+    value: 180,
+    status: "Atendido",
+    notes: "Troca de borrachinhas e arco 0.16.",
+  },
+  {
+    id: 11,
+    date: "2026-07-21",
+    start: "10:00",
+    duration: 2,
+    patient: "Beatriz Almeida",
+    patientId: "beatriz-almeida",
+    phone: "(35) 99912-8432",
+    procedure: "Moldagem Digital",
+    professional: "Dra. Marina Lopes",
+    type: "Particular",
+    value: 350,
+    status: "Em atendimento",
+    notes: "Escanear arcada completa.",
+  },
+  {
+    id: 12,
+    date: "2026-07-21",
+    start: "14:00",
+    duration: 2,
+    patient: "Pedro Martins",
+    patientId: "pedro-martins",
+    phone: "(35) 99765-4321",
+    procedure: "Clareamento Caseiro",
+    professional: "Dra. Marina Lopes",
+    type: "Particular",
+    value: 650,
+    status: "Na recepção",
+    notes: "Entrega de placas de clareamento.",
+  },
+  {
+    id: 13,
+    date: "2026-07-21",
     start: "09:00",
     duration: 3,
-    patient: "Camila Nogueira",
-    procedure: "Restauração",
-    professional: "Dra. Ana Beatriz",
+    patient: "André Souza",
+    patientId: "andre-souza",
+    phone: "(35) 98218-9053",
+    procedure: "Enxerto Ósseo",
+    professional: "Dr. Rafael Costa",
     type: "Particular",
+    value: 1400,
+    status: "Confirmado",
+    notes: "Tomografia anexada no prontuário.",
+  },
+  {
+    id: 14,
+    date: "2026-07-21",
+    start: "14:30",
+    duration: 2,
+    patient: "Juliana Costa",
+    patientId: "juliana-costa",
+    phone: "(35) 99456-7890",
+    procedure: "Extração de Siso 38 e 48",
+    professional: "Dr. Rafael Costa",
+    type: "Convênio",
+    insuranceName: "Bradesco Saúde",
+    value: 480,
     status: "Confirmado",
   },
+  {
+    id: 15,
+    date: "2026-07-21",
+    start: "09:30",
+    duration: 2,
+    patient: "Mariana Silva",
+    patientId: "mariana-silva",
+    phone: "(35) 98888-7766",
+    procedure: "Restauração em Resina (Dente 16)",
+    professional: "Dra. Ana Beatriz",
+    type: "Particular",
+    value: 280,
+    status: "Confirmado",
+  },
+  {
+    id: 16,
+    date: "2026-07-21",
+    start: "11:00",
+    duration: 2,
+    patient: "Aline Castro",
+    patientId: "aline-castro",
+    phone: "(35) 99340-8825",
+    procedure: "Profilaxia Pediátrica & Flúor",
+    professional: "Dra. Ana Beatriz",
+    type: "Convênio",
+    insuranceName: "Amil Dental",
+    value: 160,
+    status: "Agendado",
+  },
+  {
+    id: 17,
+    date: "2026-07-21",
+    start: "15:00",
+    duration: 3,
+    patient: "Patrícia Lima",
+    patientId: "patricia-lima",
+    phone: "(35) 99501-6684",
+    procedure: "Facetas em Resina (Dentes 11 e 21)",
+    professional: "Dra. Ana Beatriz",
+    type: "Particular",
+    value: 950,
+    status: "Agendado",
+  },
+
+  // Quarta-feira 22/07/2026
   {
     id: 4,
     date: "2026-07-22",
     start: "08:30",
     duration: 2,
     patient: "Pedro Martins",
-    procedure: "Retorno",
+    patientId: "pedro-martins",
+    phone: "(35) 99765-4321",
+    procedure: "Retorno Cirúrgico",
     professional: "Dra. Marina Lopes",
     type: "Convênio",
-    status: "Atendido",
+    insuranceName: "Unimed",
+    value: 100,
+    status: "Confirmado",
   },
+  {
+    id: 18,
+    date: "2026-07-22",
+    start: "10:30",
+    duration: 3,
+    patient: "Ricardo Teixeira",
+    patientId: "ricardo-teixeira",
+    phone: "(35) 98450-1234",
+    procedure: "Prótese sobre Implante",
+    professional: "Dr. Rafael Costa",
+    type: "Particular",
+    value: 1600,
+    status: "Confirmado",
+  },
+
+  // Quinta-feira 23/07/2026
   {
     id: 5,
     date: "2026-07-23",
     start: "11:00",
     duration: 2,
     patient: "Mariana Silva",
-    procedure: "Clareamento",
+    patientId: "mariana-silva",
+    phone: "(35) 98888-7766",
+    procedure: "Clareamento a Laser",
     professional: "Dr. Rafael Costa",
     type: "Particular",
+    value: 750,
     status: "Agendado",
   },
+  {
+    id: 19,
+    date: "2026-07-23",
+    start: "14:00",
+    duration: 2,
+    patient: "João Oliveira",
+    patientId: "joao-oliveira",
+    phone: "(35) 99111-2233",
+    procedure: "Ajuste Oclusal",
+    professional: "Dra. Marina Lopes",
+    type: "Particular",
+    value: 200,
+    status: "Agendado",
+  },
+
+  // Sexta-feira 24/07/2026
   {
     id: 6,
     date: "2026-07-24",
     start: "09:30",
     duration: 2,
     patient: "João Oliveira",
-    procedure: "Avaliação",
+    patientId: "joao-oliveira",
+    phone: "(35) 99111-2233",
+    procedure: "Avaliação Semestral",
     professional: "Dra. Ana Beatriz",
     type: "Convênio",
+    insuranceName: "Unimed",
+    value: 120,
     status: "Confirmado",
-  },
-  // Semana de 27 a 31 de julho de 2026
-  {
-    id: 7,
-    date: "2026-07-27",
-    start: "09:00",
-    duration: 2,
-    patient: "Fernanda Rocha",
-    procedure: "Limpeza",
-    professional: "Dra. Marina Lopes",
-    type: "Particular",
-    status: "Agendado",
-  },
-  {
-    id: 8,
-    date: "2026-07-28",
-    start: "14:00",
-    duration: 2,
-    patient: "Ricardo Teixeira",
-    procedure: "Extração",
-    professional: "Dr. Rafael Costa",
-    type: "Convênio",
-    status: "Agendado",
-  },
-  {
-    id: 9,
-    date: "2026-07-30",
-    start: "10:30",
-    duration: 3,
-    patient: "Beatriz Almeida",
-    procedure: "Restauração",
-    professional: "Dra. Marina Lopes",
-    type: "Particular",
-    status: "Agendado",
   },
 ];
 

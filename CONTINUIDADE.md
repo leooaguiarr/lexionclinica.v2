@@ -1,17 +1,36 @@
 # Lx Clinicas — Ponto de Continuidade
 
-> Atualizado em 22/07/2026. Leia isto antes de continuar o desenvolvimento.
+> Atualizado em 19/08/2026. Leia isto antes de continuar o desenvolvimento.
 
 ## Estado atual
 
+### Backups de Segurança
+- **Branch de segurança:** `backup-antes-redesign` (snapshot exato do MVP antes de qualquer alteração de UI/UX)
+- **Tag Git:** `backup-v1.0-mvp`
+- Para voltar a qualquer momento: `git checkout backup-antes-redesign`
+
 ### Frontend (branch `polimento-frontend`)
-- **MVP funcional com dados mock** — Next.js 16, React 19, TypeScript, Tailwind CSS
-- Agenda com navegação de semanas funcional (baseada em `src/lib/dates.ts`, data mock = 21/07/2026)
-- Pacientes com busca, filtro por tipo, paginação (8 por página)
-- Perfil do paciente com 5 abas funcionais (Resumo/Agendamentos/Financeiro/Documentos/Histórico)
-- Financeiro com filtro de status funcional e gráfico de barras
-- Drawer de novo agendamento com formulário e validação Zod
-- Login é apenas visual (sem auth real ainda)
+- **Next.js 16, React 19, TypeScript, Tailwind CSS**
+- **Design System Moderno (Etapa 1 Concluída):**
+  - Paleta cirúrgica e moderna baseada em Slate/Zinc + Deep Medical Teal (`#0F766E`, `#0D9488`) e acentos funcionais (`#059669`, `#D97706`, `#E11D48`, `#6366F1`).
+  - Elevação com sombras suaves multi-camadas (`shadow-card`, `shadow-md`), eliminando aspecto plano/genérico de IA.
+  - Tipografia com alinhamento numérico tabular (`tabular-nums`) para valores, horários e CPFs.
+  - **AppShell renovado:** Sidebar translúcida com novo logotipo da clínica, card de status online, role badge (*Admin*) e navegação ativa refinada.
+  - **Header com Live Time:** Data e hora contextual ("Quarta-feira, 19 de Agosto") e perfil moderno.
+  - **Command Menu Global (`Ctrl + K` / `Cmd + K`):** Busca instantânea por pacientes (nome, CPF, telefone), atalhos de navegação e ações rápidas.
+  - **StatusBadge com Glow Dot:** Indicadores de status com luz colorida (*Ativo, Confirmado, Pendente, Atrasado, etc.*).
+  - **SummaryCard Elevado:** Cards de métricas com ícones estilizados, badges de tendência e foco na escaneabilidade.
+- **Evolução da Agenda (Etapa 2 Concluída):**
+  - **Visão Dupla:** Alternância instantânea entre **Visão Semana** e **Visão Dia Multi-Dentistas** (colunas lado a lado por profissional: Dra. Marina Lopes, Dr. Rafael Costa, Dra. Ana Beatriz).
+  - **Duração Proporcional:** Cards de agendamento com altura dinâmica proporcional à duração do procedimento (ex: 1h = 2 slots, 1h30 = 3 slots), eliminando cards esmagados.
+  - **Modal de Detalhes do Agendamento (`AppointmentModal`):** Clicar em qualquer card abre popover com dados completos, atalho direto para WhatsApp com mensagem pré-formatada, link para o prontuário e seletor rápido de status de presença (*Confirmado*, *Na Sala*, *Atendendo*, *Concluído*, *Falta*).
+  - **Métricas em Tempo Real:** Contador de *Consultas Hoje*, *Confirmadas*, *Na Sala de Espera* e *Faturamento Previsto* atualizados dinamicamente ao mudar status ou agendar.
+  - **Drawer Inteligente (`AppointmentDrawer`):** Pré-preenchimento ao clicar no slot livre do profissional, preenchimento automático por paciente cadastrado e cálculo dinâmico de duração/preço por procedimento.
+- **Odontograma & Prontuário Especializado (Etapa 3 Concluída):**
+  - **Odontograma Interativo (`Odontograma`):** Mapa dentário anatômico padrão FDI completo com 32 dentes (Quadrantes 1 a 4). Permite selecionar qualquer dente, aplicar diagnósticos com cores e legendas (*Hígido*, *Cárie*, *Restaurado*, *Canal*, *Coroa*, *Implante*, *Ausente*), definir procedimentos/valores e calcular automaticamente o Orçamento do Plano de Tratamento em tempo real.
+  - **Evolução Clínica Estruturada (`ClinicalTimeline`):** Linha do tempo profissional de atendimentos com queixa do paciente, descrição do procedimento executado, prescrição medicamentosa, dentes envolvidos e CRO do dentista responsável. Formulário rápido "+ Nova Evolução Clínica".
+  - **Alertas Médicos & Anamnese de Risco:** Cards de destaque no perfil do paciente para alergias medicamentosas (ex: Penicilina), condições sistêmicas (Hipertensão) e recomendações anestésicas.
+  - **Documentos & Exames:** Galeria visual para radiografias panorâmicas, tomografias cone beam, fotos intraorais e termos de consentimento assinados.
 
 ### Banco de dados (Supabase self-hosted no Coolify)
 - **Schema aplicado e rodando** no projeto "Banco de Dados - APPWEB" do Coolify
@@ -33,37 +52,30 @@
 |---------|-----------|
 | `SPEC-LX-CLINICAS-MVP.md` | Especificação completa do MVP (27 seções) |
 | `PROMPT-INICIAL-CODEX.md` | Prompt original que gerou o frontend |
-| `supabase/migrations/0001-0007` | Schema versionado (enums, tabelas, RLS) |
-| `supabase/seed.sql` | Dados de exemplo da Clínica Sorriso |
-| `supabase/deploy.sql` | Script consolidado usado para aplicar (reset + schema + seed) |
-| `supabase/README.md` | Documentação do banco e instruções de backup |
-| `src/lib/dates.ts` | Utilitários de data da agenda (MOCK_TODAY, startOfWeek, etc.) |
-| `src/lib/mock-data.ts` | Dados mock do frontend (12 pacientes, appointments com ISO date) |
+| `src/app/globals.css` | Design system tokens, sombras, badges e utilitários modernos |
+| `src/components/app-shell.tsx` | Shell principal (Sidebar moderna + Header com live clock) |
+| `src/components/command-menu.tsx` | Spotlight de busca global (`Ctrl+K` / `Cmd+K`) |
+| `src/components/agenda-view.tsx` | Agenda completa com Visão Semana e Visão Dia Multi-Dentistas |
+| `src/components/appointment-modal.tsx` | Modal de detalhes rápidos e controle de fluxo de recepção |
+| `src/components/appointment-drawer.tsx` | Drawer de criação com presets inteligentes e auto-complete |
+| `src/components/odontograma.tsx` | Odontograma anatômico FDI interativo com plano de tratamento |
+| `src/components/clinical-timeline.tsx` | Prontuário com linha do tempo de evolução clínica |
+| `src/components/patient-profile.tsx` | Perfil do paciente com 6 abas completas e alertas médicos |
+| `src/components/status-badge.tsx` | Badges de status com ponto de luz pulsante |
+| `src/components/summary-card.tsx` | Cards de estatísticas com tipografia tabular |
+| `src/lib/dates.ts` | Utilitários de data e formatação para agenda |
+| `src/lib/mock-data.ts` | Dados mock e profissionais enriquecidos |
 
-## Decisões de modelagem
+## Roteiro de Modernização UI/UX (Status)
 
-- Enums em **inglês** no banco (`care_type = 'private'`), interface PT-BR traduz na exibição
-- Multiempresa com `clinic_id` em todas as tabelas + RLS
-- `integration_tokens` guarda **hash** do token, nunca o token puro
-- Telefone normalizado em **E.164** (`+5535999999999`), com `phone_display` para exibição
-- Papéis: `admin`, `reception`, `professional`, `finance`
-- Financeiro restrito a admin + finance; tokens de integração restrito a admin
+- [x] **Etapa 1: Modernização do Design System & Shell Geral** (Concluído)
+- [x] **Etapa 2: Evolução da Agenda** (Concluído)
+- [x] **Etapa 3: Odontograma & Prontuário Especializado** (Concluído)
 
-## Próximos passos (em ordem sugerida)
-
-1. **Conectar frontend ao Supabase** — instalar `@supabase/supabase-js`, configurar client com env vars (NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY), criar API routes
-2. **Auth real** — login com Supabase Auth (email/senha), criar profile + clinic_member no signup, proteger rotas
-3. **Substituir mock-data por queries reais** — agenda, pacientes, financeiro buscando do banco
-4. **CRUD completo** — criar/editar/excluir pacientes, agendamentos, transações
-5. **Integração n8n** — reapontar workflows de agendamento automático para o novo schema
-6. **UI/UX refinamentos** — após o backend funcional, polir visual e experiência
-
-## Credenciais e segurança
-
-- A `DATABASE_URL` e chaves do Supabase devem estar em `.env.local` (já no `.gitignore`)
-- **Nunca** colar senhas no chat ou commitar
-- Para encontrar as credenciais: Coolify → "Banco de Dados - APPWEB" → supabase → General → campos de PostgreSQL Password, etc.
-- Supabase anon key e service_role key: verificar nas Environment Variables do Kong no Coolify
+## Próximos Passos de Desenvolvimento (Integração Backend)
+1. **Conectar frontend ao Supabase** — instalar `@supabase/supabase-js`, configurar client com variáveis de ambiente.
+2. **Auth Real** — login com Supabase Auth (email/senha), vincular profile e clínica.
+3. **CRUD com queries reais** — persistir agendamentos, ficha de pacientes e odontograma no Supabase.
 
 ## Como rodar localmente
 
@@ -72,5 +84,3 @@ npm install
 npm run dev
 # Abre em http://localhost:3000
 ```
-
-O sistema roda 100% com dados mock por enquanto. Para conectar ao banco real, será necessário configurar o `.env.local` com as variáveis do Supabase.

@@ -1,15 +1,51 @@
 import { cn } from "@/lib/utils";
-export function StatusBadge({ status }: { status: string }) {
-  const cls =
+
+export function StatusBadge({
+  status,
+  className,
+}: {
+  status: string;
+  className?: string;
+}) {
+  const isSuccess =
     status === "Ativo" ||
     status === "Confirmado" ||
     status === "Pago" ||
-    status === "Atendido"
-      ? "badge-success"
-      : status === "Cancelado" || status === "Faltou" || status === "Atrasado"
-        ? "badge-danger"
-        : status === "Pendente" || status === "Parcial"
-          ? "badge-warning"
+    status === "Atendido" ||
+    status === "Concluído";
+
+  const isDanger =
+    status === "Cancelado" ||
+    status === "Faltou" ||
+    status === "Atrasado" ||
+    status === "Inadimplente" ||
+    status === "Em atraso";
+
+  const isWarning =
+    status === "Pendente" ||
+    status === "Parcial" ||
+    status === "Aguardando" ||
+    status === "Agendado";
+
+  const isInfo =
+    status === "Particular" ||
+    status === "Convênio" ||
+    status === "Em atendimento";
+
+  const cls = isSuccess
+    ? "badge-success"
+    : isDanger
+      ? "badge-danger"
+      : isWarning
+        ? "badge-warning"
+        : isInfo
+          ? "badge-info"
           : "";
-  return <span className={cn("badge", cls)}>{status}</span>;
+
+  return (
+    <span className={cn("badge", cls, className)}>
+      <span className="badge-dot" />
+      <span>{status}</span>
+    </span>
+  );
 }

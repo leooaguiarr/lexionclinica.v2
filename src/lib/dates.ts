@@ -1,4 +1,13 @@
 const WEEKDAY_SHORT = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+const WEEKDAY_LONG = [
+  "Domingo",
+  "Segunda-feira",
+  "Terça-feira",
+  "Quarta-feira",
+  "Quinta-feira",
+  "Sexta-feira",
+  "Sábado",
+];
 const MONTHS = [
   "janeiro",
   "fevereiro",
@@ -38,6 +47,11 @@ export function isoDate(date: Date): string {
   return `${y}-${m}-${day}`;
 }
 
+export function parseIsoDate(iso: string): Date {
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Date(y, m - 1, d);
+}
+
 export function isSameDay(a: Date, b: Date): boolean {
   return isoDate(a) === isoDate(b);
 }
@@ -45,6 +59,11 @@ export function isSameDay(a: Date, b: Date): boolean {
 /** "Seg 20" */
 export function weekdayLabel(date: Date): string {
   return `${WEEKDAY_SHORT[date.getDay()]} ${date.getDate()}`;
+}
+
+/** "Terça-feira, 21 de julho de 2026" */
+export function dayLabelLong(date: Date): string {
+  return `${WEEKDAY_LONG[date.getDay()]}, ${date.getDate()} de ${MONTHS[date.getMonth()]} de ${date.getFullYear()}`;
 }
 
 /** "20–24 julho" ou "29 junho – 3 julho" */

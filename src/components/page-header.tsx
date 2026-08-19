@@ -1,19 +1,27 @@
+import React from "react";
+
 export function PageHeader({
   title,
   description,
   action,
 }: {
   title: string;
-  description: string;
+  description?: string;
   action?: React.ReactNode;
 }) {
   return (
-    <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+    <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
-        <p className="mt-1 text-sm muted">{description}</p>
+        <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+          {title}
+        </h1>
+        {description && (
+          <p className="mt-1 text-sm text-[var(--text-secondary)]">
+            {description}
+          </p>
+        )}
       </div>
-      {action}
+      {action && <div className="flex items-center gap-2.5">{action}</div>}
     </div>
   );
 }
